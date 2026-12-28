@@ -1,0 +1,14 @@
+{
+  "name": "passata",
+  "version": "1.0.0",
+  "description": "A pomodoro timer for the phone that works offline",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "wrangler dev --port 8789",
+    "test": "node --test",
+    "deploy": "wrangler deploy"
+  }
+}

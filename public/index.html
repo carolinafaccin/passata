@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passata</title>
+<meta name="description" content="A pomodoro timer for the phone. Works offline.">
+<meta name="theme-color" content="#1F2417">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Passata">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<div id="level" aria-hidden="true"></div>
+<main>
+  <header>
+    <h1 id="kind"></h1>
+    <button id="open-settings" aria-haspopup="dialog">Settings</button>
+  </header>
+  <section>
+    <p id="time" role="timer"></p>
+    <p id="note"></p>
+    <div id="set" role="img"></div>
+  </section>
+  <nav aria-label="Timer">
+    <button id="reset">Reset</button>
+    <button id="toggle"></button>
+    <button id="skip">Skip</button>
+  </nav>
+</main>
+<p id="announce" role="status"></p>
+<dialog id="settings" aria-labelledby="settings-title">
+  <form id="plan" novalidate>
+    <div id="settings-head"><h2 id="settings-title">Settings</h2><button id="done">Done</button></div>
+    <div id="settings-body">
+      <label class="line">Focus<span class="pair"><input id="focus" type="number" inputmode="numeric" min="1" max="99"> min</span></label>
+      <label class="line">Short break<span class="pair"><input id="short" type="number" inputmode="numeric" min="1" max="99"> min</span></label>
+      <label class="line">Long break<span class="pair"><input id="long" type="number" inputmode="numeric" min="1" max="99"> min</span></label>
+      <label class="line">Focus periods before a long break<input id="rounds" type="number" inputmode="numeric" min="1" max="8"></label>
+      <p id="plan-note" class="hint" hidden>New lengths apply from the next period.</p>
+      <p id="problem" role="alert"></p>
+      <label class="line">Sound<input id="sound" type="checkbox"></label>
+      <label class="line">Keep the screen on<input id="awake" type="checkbox"></label>
+      <p class="hint">With the phone locked or another app open, the time keeps counting but Passata cannot ring.</p>
+    </div>
+  </form>
+</dialog>
+<noscript>Passata needs JavaScript to run.</noscript>
+</body>
+</html>
