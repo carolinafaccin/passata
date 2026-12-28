@@ -4,11 +4,11 @@ A pomodoro timer for the phone. It runs in the browser, installs on the home scr
 
 ## How to use it
 
-Tap *Start focus* and work until the screen fills up. When the time is over the phone chimes and the whole screen lights up; tap *Start break*, rest, and start again. After four focus periods the break is a long one.
+Tap *Start focus* and work until the screen fills up. When the time is over the phone rings, the whole screen lights up and a tomato drops in; tap *Start break*, rest, and start again. After four focus periods the break is a long one.
 
 - The dots show how many focus periods of the set are done.
 - While paused, you can reset the period or skip to the next one. A skipped focus period is not counted.
-- *Settings* changes the lengths (25, 5 and 15 minutes at first), the number of focus periods in a set, the sound, and whether the screen stays on.
+- *Settings* changes the lengths (25, 5 and 15 minutes at first), the number of focus periods in a set, the sound, the vibration, and whether the screen stays on. *Try it* plays the sound.
 - The count starts again every day.
 
 ## Install on a phone
@@ -37,7 +37,7 @@ Every push to `main` also publishes the site, through Cloudflare Workers Builds.
 | --- | --- |
 | `public/js/timer.js` | The rules of the cycle, with no screen and no timers |
 | `public/js/format.js` | Times as text |
-| `public/js/feedback.js` | Sound and keeping the screen on |
+| `public/js/feedback.js` | Sound, vibration and keeping the screen on |
 | `public/js/main.js` | The screen |
 | `public/sw.js` | Offline support; a test checks that it lists every file |
 | `scripts/icons.mjs` | Draws the icons |
@@ -45,7 +45,8 @@ Every push to `main` also publishes the site, through Cloudflare Workers Builds.
 ## Limits
 
 - Phones stop web apps in the background. With the phone locked or another app open, the time keeps counting, but Passata cannot ring: it shows how long ago the period ended when you come back. That is why it keeps the screen on while the time runs.
-- On an iPhone, the sound follows the silent switch.
+- On an iPhone, *Ring in silent mode* makes the sound ignore the silent switch, but it can pause the music of other apps. Turn it off to mix with them.
+- iPhones have no vibration in web apps. The option only shows where the phone supports it.
 
 ## License
 

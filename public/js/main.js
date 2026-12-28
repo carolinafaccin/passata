@@ -1,7 +1,7 @@
 // The screen: draws the timer, listens to the buttons and keeps everything on the device.
 import * as T from './timer.js';
 import { agoText, clockText, hourText } from './format.js';
-import { allowSound, hush, keepAwake, ring } from './feedback.js';
+import { allowSound, canRingOnSilent, canVibrate, hush, keepAwake, ring } from './feedback.js';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -15,7 +15,7 @@ function load(key) {
 function store(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode or full: the timer still runs */ }
 }
-const options = { sound: true, awake: true, ...load('options') };
+const options = { sound: true, silent: true, vibration: true, awake: true, ...load('options') };
 const timer = T.restore(load('timer')) ?? T.newTimer(T.DEFAULTS, Date.now());
 
 // ---- drawing ----
@@ -61,7 +61,7 @@ function changed(now) {
 function tick() {
   const now = Date.now();
   if (T.checkEnd(timer, now)) {
-    if (options.sound && now - timer.endedAt < LATE) ring(timer.kind);
+    if (now - timer.endedAt < LATE) ring(timer.kind, options);
     put($('announce'), `Time is up. Next: ${NAMES[timer.kind]}.`);
     T.checkDay(timer, now);
     return changed(now);
@@ -77,7 +77,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---- input ----
-for (const type of ['pointerup', 'touchend', 'keydown']) document.addEventListener(type, () => { hush(); if (options.sound) allowSound(); });
+for (const type of ['pointerup', 'touchend', 'keydown']) document.addEventListener(type, () => { hush(); if (options.sound) allowSound(options.silent); });
 function act(step) {
   const now = Date.now();
   if (step(timer, now)) changed(now);
@@ -104,11 +104,16 @@ $('plan').addEventListener('submit', (e) => {
   settings.close();
   changed(Date.now());
 });
-for (const name of ['sound', 'awake']) {
+$('silent-line').hidden = !canRingOnSilent;
+$('silent-note').hidden = !canRingOnSilent;
+$('vibration-line').hidden = !canVibrate;
+$('try').addEventListener('click', () => ring('short', options, 1));
+for (const name of ['sound', 'silent', 'vibration', 'awake']) {
   $(name).checked = options[name];
   $(name).addEventListener('change', () => {
     options[name] = $(name).checked;
     store('options', options);
+    if (options.sound) allowSound(options.silent);
     keepAwake(options.awake && timer.phase === 'running');
   });
 }
