@@ -4,7 +4,7 @@ A pomodoro timer for the phone. It runs in the browser, installs on the home scr
 
 ## How to use it
 
-Tap *Start focus* and work until the screen fills up. When the time is over the phone rings, the whole screen lights up and a tomato drops in; tap *Start break*, rest, and start again. After four focus periods the break is a long one.
+Tap *Start focus* and work until the screen fills up. When the time is over the phone rings, the whole screen lights up and a tomato drops in, to keep you company during the break; tap *Start break*, rest, and start again. After four focus periods the break is a long one.
 
 - The dots show how many focus periods of the set are done.
 - While paused, you can reset the period or skip to the next one. A skipped focus period is not counted.
@@ -50,4 +50,4 @@ Every push to `main` also publishes the site, through Cloudflare Workers Builds.
 
 ## License
 
-GPL-3.0. See `LICENSE`, and `ACKNOWLEDGMENTS.md` for authorship, the font and tools.
+GPL-3.0. See `LICENSE`, and `ACKNOWLEDGMENTS.md` for authorship and tools.

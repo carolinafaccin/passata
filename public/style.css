@@ -1,14 +1,13 @@
-@font-face { font-family: "Source Code Pro"; font-weight: 300; font-style: italic; font-display: swap; src: url("/fonts/source-code-pro-latin-300-italic.woff2") format("woff2"); }
 :root {
   color-scheme: dark;
-  --bg: #1F2417; --ink: #FFF8F3; --muted: #CCD5C2; --key: #FFF8F3; --key-ink: #1F2417;
+  --bg: #1F2417; --ink: #FFF8F3; --key: #FFF8F3; --key-ink: #1F2417;
   --level: #B43703; --surface: #D94701; --focus-ring: #FFD348;
   --sheet: #2D3225; --field: #3B4131; --line: #56594A; --accent: #F5A078;
 }
-[data-kind=short], [data-kind=long] { --level: #5C704C; --surface: #92A87E; }
-/* A period has just ended: the whole screen lights up until the next one starts. */
-[data-ended] { --bg: #FFD5C2; --ink: #1F2417; --muted: #383D2F; --key: #7E2704; --key-ink: #FFF8F3; --focus-ring: #7E2704; }
-[data-ended][data-kind=focus] { --bg: #CCD5C2; --key: #343E2C; }
+/* Breaks are light, and fill with sage instead of sauce. */
+[data-kind=short], [data-kind=long] { --bg: #FFD5C2; --ink: #1F2417; --key: #7E2704; --key-ink: #FFF8F3; --focus-ring: #7E2704; --level: #CCD5C2; --surface: #92A87E; }
+/* The end of a break lights up in the same sage, until the next focus period starts. */
+[data-ended][data-kind=focus] { --bg: #CCD5C2; --ink: #1F2417; --key: #343E2C; --key-ink: #FFF8F3; --focus-ring: #7E2704; }
 
 /* No zoom on a double tap; pinching still works. */
 *, *::before, *::after { box-sizing: border-box; touch-action: manipulation; }
@@ -26,27 +25,23 @@ button { border: 0; background: none; padding: 0; cursor: pointer; user-select: 
 
 main { position: relative; display: flex; flex-direction: column; height: 100dvh; padding: calc(env(safe-area-inset-top) + .75rem) calc(env(safe-area-inset-right) + 1.25rem) calc(env(safe-area-inset-bottom) + 1.25rem) calc(env(safe-area-inset-left) + 1.25rem); }
 header { display: flex; align-items: center; justify-content: space-between; }
-h1 { font: italic 300 1.35rem/1.4 "Source Code Pro", ui-monospace, Menlo, monospace; }
+h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
 #open-settings { min-height: 2.75rem; }
 
 section { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 #time { font-size: min(32vw, 42vh, 15rem); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.03em; }
 #note { min-height: 1.4em; margin-top: .6rem; font-size: 1.2rem; font-variant-numeric: tabular-nums; text-align: center; }
-/* When a period ends, a tomato falls in, squashes, and keeps hopping until the next one starts. */
-#tomato { display: none; width: min(52vw, 30vh, 14rem); margin-bottom: .75rem; overflow: visible; }
-[data-ended] #tomato { display: block; }
-#tomato .skin { fill: #D94701; } #tomato .shine { fill: #F5A078; } #tomato .leaf { fill: #5C704C; }
-#tomato .cheeks { fill: #F5A078; opacity: .7; } #tomato .shadow { fill: #1F2417; opacity: .16; }
-#tomato .awake, #tomato .mouth { fill: #1F2417; } #tomato .drops { fill: #B43703; }
-#tomato .resting { fill: none; stroke: #1F2417; stroke-width: 5; stroke-linecap: round; }
-[data-kind=focus] #tomato .resting, :not([data-kind=focus]) > body #tomato .awake { display: none; }
-#tomato .body { transform-origin: 100px 184px; animation: fall 1.5s both, hop 1.9s 1.8s infinite; }
-#tomato .shadow { transform-origin: 100px 186px; animation: shade 1.5s both; }
-#tomato .awake { transform-origin: 100px 124px; animation: blink 3.4s 2s infinite; }
-#tomato .drops circle { opacity: 0; animation: splash .7s .42s ease-out; }
-#tomato .drops circle:nth-child(1) { --x: -95px; --y: -50px; } #tomato .drops circle:nth-child(2) { --x: -70px; --y: -85px; }
-#tomato .drops circle:nth-child(3) { --x: -112px; --y: -15px; } #tomato .drops circle:nth-child(4) { --x: 95px; --y: -55px; }
-#tomato .drops circle:nth-child(5) { --x: 68px; --y: -88px; } #tomato .drops circle:nth-child(6) { --x: 114px; --y: -12px; }
+/* When a period ends, a tomato falls in and hops. It stays for the whole break, breathing slowly. */
+#tomato { display: none; width: min(46vw, 27vh, 12rem); margin-bottom: 1rem; overflow: visible; }
+[data-ended] #tomato, [data-kind=short] #tomato, [data-kind=long] #tomato { display: block; }
+#tomato path { fill: none; stroke-linecap: round; }
+#tomato .skin { fill: #D94701; } #tomato .leaf { stroke: #5C704C; stroke-width: 11; }
+#tomato .eyes { stroke: #1F2417; stroke-width: 5; } #tomato .awake { stroke-width: 11; }
+[data-kind=focus] #tomato .resting, [data-kind=short] #tomato .awake, [data-kind=long] #tomato .awake { display: none; }
+#tomato .body { transform-origin: 100px 176px; }
+[data-ended] #tomato .body { animation: fall 1.5s both, hop 1.9s 1.8s infinite; }
+[data-phase=running] #tomato .body { animation: breathe 5s ease-in-out infinite; }
+#tomato .awake { transform-origin: 100px 116px; animation: blink 3.4s 2s infinite; }
 @keyframes fall {
   0% { transform: translateY(-420px) scale(.92, 1.1); animation-timing-function: ease-in; }
   28% { transform: none; animation-timing-function: ease-out; }
@@ -64,8 +59,7 @@ section { flex: 1; min-height: 0; display: flex; flex-direction: column; align-i
   84% { transform: none; }
   90% { transform: scale(1.06, .93); }
 }
-@keyframes shade { 0% { transform: scale(.3); opacity: 0; } 28%, 36% { transform: scale(1.15); opacity: .16; } 54% { transform: scale(.75); } 70%, 100% { transform: none; opacity: .16; } }
-@keyframes splash { 0% { transform: none; opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(.4); opacity: 0; } }
+@keyframes breathe { 50% { transform: scale(1.025, .965); } }
 @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
 @media (prefers-reduced-motion: reduce) { #tomato, #tomato * { animation: none !important; } }
 #set { display: flex; gap: .6rem; margin-top: 2rem; }

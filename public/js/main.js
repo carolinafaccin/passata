@@ -5,7 +5,7 @@ import { allowSound, canRingOnSilent, canVibrate, hush, keepAwake, ring } from '
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const NAMES = { focus: 'focus', short: 'short break', long: 'long break' };
+const NAMES = { focus: 'Focus', short: 'Short break', long: 'Long break' };
 const LATE = 5e3; // a period that ended longer ago than this is shown, but no longer rings
 
 // ---- storage ----
@@ -38,7 +38,7 @@ function draw(now) {
   root.dataset.kind = kind;
   root.dataset.phase = phase;
   root.toggleAttribute('data-ended', timer.endedAt !== null);
-  put($('kind'), `_${NAMES[kind]}`);
+  put($('kind'), NAMES[kind]);
   put($('toggle'), running ? 'Pause' : phase === 'paused' ? 'Resume' : `Start ${kind === 'focus' ? 'focus' : 'break'}`);
   $('reset').disabled = phase !== 'paused';
   $('skip').disabled = running;
