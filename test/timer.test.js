@@ -56,6 +56,14 @@ test('skipping the long break starts a new set', () => {
   T.skip(t);
   assert.deepEqual([t.kind, t.round], ['focus', 0]);
 });
+test('starting over clears the set, even while running, and keeps the count of the day', () => {
+  const t = T.newTimer(T.DEFAULTS, NOON);
+  assert.equal(T.startOver(t), false);
+  const now = finish(t, NOON);
+  T.start(t, now);
+  assert.ok(T.startOver(t));
+  assert.deepEqual([t.kind, t.phase, t.left, t.round, t.today, t.endsAt, t.endedAt], ['focus', 'ready', 25 * MIN, 0, 1, null, null]);
+});
 test('a new day starts from zero, but not in the middle of a period', () => {
   const t = T.newTimer(T.DEFAULTS, NOON), tomorrow = NOON + 24 * 60 * MIN;
   finish(t, NOON);

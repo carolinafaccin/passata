@@ -6,7 +6,7 @@ A pomodoro timer for the phone. It runs in the browser, installs on the home scr
 
 Tap *Start focus* and work until the screen fills up. When the time is over the phone rings, the whole screen lights up and a tomato drops in, to keep you company during the break; tap *Start break*, rest, and start again. After four focus periods the break is a long one.
 
-- The dots show how many focus periods of the set are done.
+- The dots show how many focus periods of the set are done. The arrow beside them starts over from the first one, after a second tap.
 - While paused, you can reset the period or skip to the next one. A skipped focus period is not counted.
 - *Settings* changes the lengths (25, 5 and 15 minutes at first), the number of focus periods in a set, the sound, the vibration, and whether the screen stays on. *Try it* plays the sound.
 - The count starts again every day.

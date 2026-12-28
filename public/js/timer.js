@@ -58,6 +58,14 @@ export function reset(t) {
   ready(t, t.kind);
   return true;
 }
+// Clears the set and goes back to the first focus period. What was done today still counts.
+export function startOver(t) {
+  if (!t.round) return false;
+  t.round = 0;
+  t.endedAt = null;
+  ready(t, 'focus');
+  return true;
+}
 function next(t) {
   if (t.kind === 'long') t.round = 0;
   ready(t, t.kind !== 'focus' ? 'focus' : t.round >= t.plan.rounds ? 'long' : 'short');

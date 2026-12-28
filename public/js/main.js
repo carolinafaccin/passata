@@ -48,6 +48,8 @@ function draw(now) {
     return mark;
   }));
   $('set').setAttribute('aria-label', `${Math.min(round, plan.rounds)} of ${plan.rounds} focus periods in this set, ${today} today`);
+  $('over').hidden = round === 0;
+  askOver(false);
   drawTime(now);
 }
 // After every change: store, redraw, and hold the screen on only while the time is running.
@@ -85,6 +87,19 @@ function act(step) {
 $('toggle').addEventListener('click', () => act(timer.phase === 'running' ? T.pause : T.start));
 $('reset').addEventListener('click', () => act(T.reset));
 $('skip').addEventListener('click', () => act(T.skip));
+
+// Starting over clears the dots, so it asks for a second tap.
+let askTimer = 0;
+function askOver(on) {
+  clearTimeout(askTimer);
+  $('rounds').classList.toggle('asking', on);
+  $('over-ask').hidden = !on;
+  $('over').setAttribute('aria-label', on ? 'Tap again to start over' : 'Start over from the first focus period');
+  if (on) askTimer = setTimeout(askOver, 3000, false);
+}
+$('over').addEventListener('click', () => {
+  if ($('over-ask').hidden) askOver(true); else act(T.startOver);
+});
 
 // ---- settings ----
 const settings = $('settings'), FIELDS = [...T.KINDS, 'rounds'];

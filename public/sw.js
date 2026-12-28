@@ -1,6 +1,6 @@
 // Offline support: every file is stored on install. When online, the network copy wins and
 // refreshes the store; when offline or slow, the stored copy answers.
-const CACHE = 'passata-4';
+const CACHE = 'passata-5';
 const FILES = [
   '/', '/style.css', '/manifest.webmanifest', '/icon-180.png', '/icon-192.png', '/icon-512.png',
   '/js/main.js', '/js/timer.js', '/js/format.js', '/js/feedback.js',
