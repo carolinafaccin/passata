@@ -1,6 +1,4 @@
 @font-face { font-family: "Source Code Pro"; font-weight: 300; font-style: italic; font-display: swap; src: url("/fonts/source-code-pro-latin-300-italic.woff2") format("woff2"); }
-@font-face { font-family: "Source Code Pro"; font-weight: 400; font-display: swap; src: url("/fonts/source-code-pro-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Source Code Pro"; font-weight: 600; font-display: swap; src: url("/fonts/source-code-pro-latin-600-normal.woff2") format("woff2"); }
 :root {
   color-scheme: dark;
   --bg: #1F2417; --ink: #FFF8F3; --muted: #CCD5C2; --key: #FFF8F3; --key-ink: #1F2417;
@@ -12,13 +10,14 @@
 [data-ended] { --bg: #FFD5C2; --ink: #1F2417; --muted: #383D2F; --key: #7E2704; --key-ink: #FFF8F3; --focus-ring: #7E2704; }
 [data-ended][data-kind=focus] { --bg: #CCD5C2; --key: #343E2C; }
 
-*, *::before, *::after { box-sizing: border-box; }
+/* No zoom on a double tap; pinching still works. */
+*, *::before, *::after { box-sizing: border-box; touch-action: manipulation; }
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
-body { background: var(--bg); color: var(--ink); font: 16px/1.4 "Source Code Pro", ui-monospace, Menlo, monospace; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 h1, h2, p { margin: 0; }
 button, input { font: inherit; color: inherit; }
-button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button { border: 0; background: none; padding: 0; cursor: pointer; user-select: none; -webkit-user-select: none; }
 :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 
 /* The sauce rises as the time passes; the script sets --passed from 0 to 1. */
@@ -27,12 +26,12 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 
 main { position: relative; display: flex; flex-direction: column; height: 100dvh; padding: calc(env(safe-area-inset-top) + .75rem) calc(env(safe-area-inset-right) + 1.25rem) calc(env(safe-area-inset-bottom) + 1.25rem) calc(env(safe-area-inset-left) + 1.25rem); }
 header { display: flex; align-items: center; justify-content: space-between; }
-h1 { font-size: 1.25rem; font-weight: 300; font-style: italic; }
+h1 { font: italic 300 1.35rem/1.4 "Source Code Pro", ui-monospace, Menlo, monospace; }
 #open-settings { min-height: 2.75rem; }
 
 section { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-#time { font-size: min(29vw, 42vh, 15rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
-#note { min-height: 1.4em; margin-top: .6rem; font-size: 1.1rem; text-align: center; }
+#time { font-size: min(32vw, 42vh, 15rem); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -.03em; }
+#note { min-height: 1.4em; margin-top: .6rem; font-size: 1.2rem; font-variant-numeric: tabular-nums; text-align: center; }
 #set { display: flex; gap: .6rem; margin-top: 2rem; }
 #set span { width: .95rem; height: .95rem; border: 2px solid currentColor; border-radius: 50%; }
 #set span.done { background: currentColor; }

@@ -1,10 +1,10 @@
 // Offline support: every file is stored on install. When online, the network copy wins and
 // refreshes the store; when offline or slow, the stored copy answers.
-const CACHE = 'passata-1';
+const CACHE = 'passata-2';
 const FILES = [
   '/', '/style.css', '/manifest.webmanifest', '/icon-180.png', '/icon-192.png', '/icon-512.png',
   '/js/main.js', '/js/timer.js', '/js/format.js', '/js/feedback.js',
-  '/fonts/source-code-pro-latin-300-italic.woff2', '/fonts/source-code-pro-latin-400-normal.woff2', '/fonts/source-code-pro-latin-600-normal.woff2',
+  '/fonts/source-code-pro-latin-300-italic.woff2',
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
